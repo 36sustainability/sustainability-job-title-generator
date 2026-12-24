@@ -37,7 +37,7 @@ function App() {
       <div className="app-content">
         <img className="enjoy-flag" src={enjoyTheChange} width="480" height="233" alt="#EnjoyTheChange" />
         <div className="app-header">
-          <h1>Neues Jahr, neue Jobbezeichnung</h1>
+          <h1>Neues Jahr,<br />neue Jobbezeichnung</h1>
           <p className="app-description">
             Das letzte Jahr war schwierig genug. Fürs neue Jahr suchen wir uns alle
             neue Jobbezeichnungen.

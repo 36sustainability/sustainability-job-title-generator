@@ -1,5 +1,5 @@
-import logoUrl from '../assets/36sustainability-logo-white.svg';
-import { SITE_URL, NEW_YEAR, HASHTAG } from '../config';
+import flagUrl from '../assets/enjoy-the-change.webp';
+import { SHARE_URL, NEW_YEAR, INITIATIVE_NAME } from '../config';
 
 // 4:5 portrait works on LinkedIn, Bluesky and Instagram
 const WIDTH = 1080;
@@ -43,9 +43,9 @@ const fitTitle = (ctx, title, maxWidth) => {
 };
 
 export const renderShareImage = async (title, background) => {
-  const [photo, logo] = await Promise.all([
+  const [photo, flag] = await Promise.all([
     loadImage(`${import.meta.env.BASE_URL}backgrounds/${background.filename}`),
-    loadImage(logoUrl),
+    loadImage(flagUrl),
     document.fonts.load(`800 100px ${DISPLAY}`),
     document.fonts.load(`600 40px ${BODY}`),
   ]);
@@ -61,7 +61,7 @@ export const renderShareImage = async (title, background) => {
   const h = photo.naturalHeight * scale;
   ctx.drawImage(photo, (WIDTH - w) / 2, (HEIGHT - h) / 2, w, h);
 
-  // Dark layer so that white text and logo stay readable on every photo
+  // Dark layer so that white text stays readable on every photo
   const shade = ctx.createLinearGradient(0, 0, 0, HEIGHT);
   shade.addColorStop(0, 'rgba(0, 40, 40, 0.62)');
   shade.addColorStop(0.5, 'rgba(0, 40, 40, 0.58)');
@@ -82,16 +82,17 @@ export const renderShareImage = async (title, background) => {
   ctx.font = `800 ${size}px ${DISPLAY}`;
   lines.forEach((line, i) => ctx.fillText(line, MARGIN, top + size * 0.8 + i * lineHeight));
 
-  // Sender block
+  // Sender bottom left, brand flag bottom right
   ctx.font = `500 32px ${BODY}`;
-  ctx.fillText('Eine Initiative von', MARGIN, 1062);
-  const logoWidth = 620;
-  ctx.drawImage(logo, MARGIN, 1090, logoWidth, logoWidth * (logo.naturalHeight / logo.naturalWidth));
-  ctx.font = `600 30px ${BODY}`;
-  ctx.fillText(SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), MARGIN, 1244);
-  ctx.font = `400 24px ${BODY}`;
+  ctx.fillText(`Eine Initiative von ${INITIATIVE_NAME}`, MARGIN, 1186);
+  ctx.font = `600 32px ${BODY}`;
+  ctx.fillText(SHARE_URL.replace(/^https?:\/\//, ''), MARGIN, 1234);
+  ctx.font = `400 22px ${BODY}`;
   ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-  ctx.fillText(`${HASHTAG}  |  Foto: ${background.photographer} / Unsplash`, MARGIN, 1290);
+  ctx.fillText(`Foto: ${background.photographer} / Unsplash`, MARGIN, 1280);
+  const flagWidth = 270;
+  const flagHeight = flagWidth * (flag.naturalHeight / flag.naturalWidth);
+  ctx.drawImage(flag, WIDTH - 60 - flagWidth, 1286 - flagHeight, flagWidth, flagHeight);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image data'))), 'image/png');

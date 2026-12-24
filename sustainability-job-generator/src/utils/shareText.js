@@ -1,4 +1,4 @@
-import { SITE_URL, NEW_YEAR, INITIATIVE_NAME, HASHTAG } from '../config';
+import { SHARE_URL, NEW_YEAR, INITIATIVE_NAME, HASHTAG } from '../config';
 
 // Text for LinkedIn and the system share sheet
 export const buildShareText = (title) =>
@@ -6,7 +6,7 @@ export const buildShareText = (title) =>
 
 Das letzte Jahr war schwierig genug. Fürs neue Jahr suchen wir uns alle neue Jobbezeichnungen.
 
-Hier geht es zum Generator: ${SITE_URL}
+Hier geht es zum Generator: ${SHARE_URL}
 
 Eine Initiative von ${INITIATIVE_NAME}
 ${HASHTAG}`;
@@ -15,7 +15,7 @@ ${HASHTAG}`;
 export const buildBlueskyText = (title) =>
   `Meine neue Jobbezeichnung für ${NEW_YEAR}: ${title}
 
-Deine findest du hier: ${SITE_URL}
+Deine findest du hier: ${SHARE_URL}
 
 Eine Initiative von ${INITIATIVE_NAME}
 ${HASHTAG}`;

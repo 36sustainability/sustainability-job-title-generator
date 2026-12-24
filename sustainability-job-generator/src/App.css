@@ -168,21 +168,19 @@
 }
 
 /* Keep the title clear of the flag */
-@media (min-width: 601px) and (max-width: 1200px) {
+@media (max-width: 1000px) {
   .enjoy-flag {
-    width: 130px;
-  }
-
-  .app-header {
-    max-width: calc(100% - 300px);
+    top: 0.75rem;
+    right: 1rem;
+    width: 108px;
   }
 }
 
 @media (max-width: 600px) {
   .enjoy-flag {
-    top: 1.125rem;
+    top: 0.5rem;
     right: 0.75rem;
-    width: 92px;
+    width: 80px;
   }
 
   .app-header {
@@ -191,7 +189,7 @@
   }
 
   .app-header h1 {
-    padding-right: 100px;
+    font-size: min(1.875rem, 8.2vw);
   }
 
   .app-description {
