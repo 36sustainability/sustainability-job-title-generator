@@ -1,5 +1,5 @@
 import flagUrl from '../assets/enjoy-the-change.webp';
-import { SHARE_URL, NEW_YEAR, INITIATIVE_NAME } from '../config';
+import { SHARE_URL, NEW_YEAR } from '../config';
 
 // 4:5 portrait works on LinkedIn, Bluesky and Instagram
 const WIDTH = 1080;
@@ -83,11 +83,15 @@ export const renderShareImage = async (title, background) => {
   lines.forEach((line, i) => ctx.fillText(line, MARGIN, top + size * 0.8 + i * lineHeight));
 
   // Sender bottom left, brand flag bottom right
-  ctx.font = `500 32px ${BODY}`;
-  ctx.fillText(`Eine Initiative von ${INITIATIVE_NAME}`, MARGIN, 1186);
-  ctx.font = `600 32px ${BODY}`;
-  ctx.fillText(SHARE_URL.replace(/^https?:\/\//, ''), MARGIN, 1234);
-  ctx.font = `400 22px ${BODY}`;
+  ctx.font = `300 32px ${BODY}`;
+  ctx.fillText('Eine Initiative von', MARGIN, 1180);
+  const [domain, path] = SHARE_URL.replace(/^https?:\/\//, '').split('/');
+  ctx.font = `700 38px ${BODY}`;
+  ctx.fillText(domain, MARGIN, 1230);
+  const domainWidth = ctx.measureText(domain).width;
+  ctx.font = `300 38px ${BODY}`;
+  ctx.fillText(`/${path}`, MARGIN + domainWidth, 1230);
+  ctx.font = `300 22px ${BODY}`;
   ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
   ctx.fillText(`Foto: ${background.photographer} / Unsplash`, MARGIN, 1280);
   const flagWidth = 270;
