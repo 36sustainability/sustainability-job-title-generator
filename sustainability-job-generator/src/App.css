@@ -52,11 +52,11 @@
 }
 
 .app-header h1 {
-  font-size: 3rem;
+  font-size: 4.5rem;
   font-weight: 900;
   margin-bottom: 0.75rem;
   color: #ffffff;
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: -0.02em;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
@@ -82,7 +82,7 @@
   }
 
   .app-header h1 {
-    font-size: 2rem;
+    font-size: 3.5rem;
   }
 
   .app-description {
@@ -94,10 +94,6 @@
 @media (max-width: 480px) {
   .app-content {
     padding: 1rem 0.75rem;
-  }
-
-  .app-header h1 {
-    font-size: 1.75rem;
   }
 
   .app-description {
@@ -183,17 +179,24 @@
     width: 80px;
   }
 
+  .app-content {
+    padding-top: 0.75rem;
+  }
+
   .app-header {
     width: 100%;
+    margin-bottom: 0.75rem;
     text-align: left;
   }
 
   .app-header h1 {
-    font-size: min(1.875rem, 8.2vw);
+    margin-bottom: 0.5rem;
+    font-size: min(3rem, 10.8vw);
   }
 
   .app-description {
     margin: 0;
+    line-height: 1.45;
   }
 
   .terms-link {
