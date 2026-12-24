@@ -1,0 +1,100 @@
+/* Global Styles - Unified Color Scheme */
+/* Background categories (eco/social/business) only affect background images */
+/* The slot machine uses a single light/bright design that works on all backgrounds */
+
+/* ===========================================
+   FONT IMPORTS
+   =========================================== */
+/* Self-hosted: no request to Google when the page loads */
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/dm-sans/wght.css';
+
+/* ===========================================
+   UNIFIED SLOT MACHINE STYLING
+   Light/bright design with good contrast
+   Works across all background categories
+   =========================================== */
+:root {
+  /* Typography */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+
+  /* Machine frame - semi-transparent white */
+  --machine-bg: rgba(255, 255, 255, 0.82);
+  --machine-border: rgba(255, 255, 255, 0.5);
+
+  /* Reels container - semi-transparent */
+  --reels-bg: rgba(240, 240, 235, 0.85);
+  --reels-border: rgba(200, 200, 195, 0.4);
+
+  /* Reel windows - slightly transparent */
+  --reel-window-bg: rgba(255, 255, 255, 0.9);
+  --reel-window-border: rgba(180, 180, 175, 0.3);
+
+  /* Text colors - dark for contrast */
+  --text-primary: #1a1a1a;
+  --text-secondary: #3a3a3a;
+  --text-muted: #565656;
+  --reel-text: #999999;
+  --reel-text-active: #1a1a1a;
+
+  /* Buttons */
+  --btn-bg: #004a4a;
+  --btn-text: #ffffff;
+  --btn-border: #004a4a;
+  --btn-hover-bg: #006060;
+
+  /* Secondary button */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #4a4a4a;
+  --btn-secondary-border: rgba(0, 0, 0, 0.2);
+  --btn-secondary-hover-bg: rgba(0, 0, 0, 0.05);
+
+  /* Accent for focus states */
+  --accent-primary: #004a4a;
+  --accent-primary-glow: rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================================
+   BACKGROUND CATEGORY OVERLAYS
+   Subtle adjustments per category
+   =========================================== */
+[data-background="eco"] {
+  --overlay-gradient: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.1) 55%,
+    rgba(0, 30, 30, 0.75) 100%
+  );
+
+  color-scheme: light;
+}
+
+[data-background="social"] {
+  --overlay-gradient: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.15) 55%,
+    rgba(0, 30, 30, 0.75) 100%
+  );
+
+  color-scheme: light;
+}
+
+[data-background="business"] {
+  --overlay-gradient: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.15) 55%,
+    rgba(0, 30, 30, 0.75) 100%
+  );
+
+  color-scheme: light;
+}
+
+/* ===========================================
+   COMMON BODY STYLES
+   =========================================== */
+body {
+  background: #002e2e;
+}

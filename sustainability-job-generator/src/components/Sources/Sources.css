@@ -1,0 +1,58 @@
+.sources-section {
+  width: calc(100% - 2rem);
+  max-width: 600px;
+  margin: 1.5rem auto 1rem;
+  padding: 0.25rem 1.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.sources-section summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.sources-section summary::after {
+  content: '+';
+  margin-left: 0.5rem;
+}
+
+.sources-section[open] summary::after {
+  content: '\2212';
+}
+
+.sources-section h3 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: 1.0625rem;
+}
+
+.sources-section a {
+  color: var(--accent-primary);
+}
+
+.source-list {
+  padding-left: 1.5rem;
+}
+
+.source-list li {
+  padding: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding-bottom: 1rem;
+}
+
+.file-links a {
+  padding: 0.5rem 0;
+}

@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react';
+import { Download, Share2 } from 'lucide-react';
+import { renderShareImage } from '../../utils/shareImage';
+import { buildShareText, linkedInUrl, blueskyUrl } from '../../utils/shareText';
+import './SharePanel.css';
+
+const FILE_NAME = 'meine-neue-jobbezeichnung.png';
+
+const downloadImage = (url) => {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = FILE_NAME;
+  link.click();
+};
+
+const SharePanel = ({ title, background }) => {
+  const [image, setImage] = useState(null); // { file, url }
+  const [message, setMessage] = useState('');
+
+  // Render ahead of the click: browsers only allow sharing right after a user action
+  useEffect(() => {
+    let active = true;
+    let url;
+    renderShareImage(title, background)
+      .then((blob) => {
+        if (!active) return;
+        url = URL.createObjectURL(blob);
+        setImage({ file: new File([blob], FILE_NAME, { type: 'image/png' }), url });
+        setMessage('');
+      })
+      .catch(() => active && setMessage('Das Bild konnte nicht erstellt werden. Bitte zieh noch einmal.'));
+    return () => {
+      active = false;
+      setImage(null);
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [title, background]);
+
+  const canShareFile = Boolean(image && navigator.canShare?.({ files: [image.file] }));
+  // On phones the share sheet leads straight into the apps, including Instagram
+  const useShareSheet = canShareFile && window.matchMedia('(pointer: coarse)').matches;
+
+  const shareWithSystem = async () => {
+    try {
+      await navigator.share({ files: [image.file], text: buildShareText(title) });
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        downloadImage(image.url);
+        setMessage('Teilen hat nicht geklappt. Das Bild ist gespeichert, du kannst es selbst hochladen.');
+      }
+    }
+  };
+
+  // LinkedIn and Bluesky accept text by link, but no image: it travels via the clipboard
+  const shareTo = async (network, composeUrl) => {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': image.file })]);
+      setMessage(`Das Bild ist kopiert. Füge es im Beitrag auf ${network} mit Strg+V oder Cmd+V ein.`);
+    } catch {
+      downloadImage(image.url);
+      setMessage(`Das Bild ist gespeichert. Füge es im Beitrag auf ${network} hinzu.`);
+    }
+    window.open(composeUrl, '_blank', 'noopener');
+  };
+
+  const saveImage = () => {
+    downloadImage(image.url);
+    setMessage('Das Bild ist gespeichert und passt auch für Instagram.');
+  };
+
+  return (
+    <div className="share-panel">
+      {image && (
+        <img
+          className="share-preview"
+          src={image.url}
+          width="1080"
+          height="1350"
+          alt={`Bild zum Teilen: Meine neue Jobbezeichnung, ${title}. Eine Initiative von 36sustainability.`}
+        />
+      )}
+
+      <div className="share-actions">
+        <h3>Jobbezeichnung teilen</h3>
+        {useShareSheet ? (
+          <button type="button" className="share-button" onClick={shareWithSystem}>
+            <Share2 size={18} aria-hidden="true" /> Teilen
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="share-button"
+              disabled={!image}
+              onClick={() => shareTo('LinkedIn', linkedInUrl(title))}
+            >
+              <Share2 size={18} aria-hidden="true" /> LinkedIn
+            </button>
+            <button
+              type="button"
+              className="share-button"
+              disabled={!image}
+              onClick={() => shareTo('Bluesky', blueskyUrl(title))}
+            >
+              <Share2 size={18} aria-hidden="true" /> Bluesky
+            </button>
+          </>
+        )}
+        <button type="button" className="share-button secondary" disabled={!image} onClick={saveImage}>
+          <Download size={18} aria-hidden="true" /> Bild speichern
+        </button>
+        {/* In-app browsers often block downloads, a long press on the image always works */}
+        <p className="touch-hint">Oder das Bild gedrückt halten und sichern.</p>
+        <p className="share-message" role="status">{message}</p>
+      </div>
+    </div>
+  );
+};
+
+export default SharePanel;

@@ -1,0 +1,81 @@
+import { useState, useMemo } from 'react';
+import SlotMachine from './components/SlotMachine/SlotMachine';
+import ResultDisplay from './components/ResultDisplay/ResultDisplay';
+import BackgroundSwitcher from './components/BackgroundSwitcher/BackgroundSwitcher';
+import Sources from './components/Sources/Sources';
+import { useBackground } from './contexts/BackgroundContext';
+import { getRandomBackgroundForCategory } from './data/backgroundImages';
+import { INITIATIVE_NAME, INITIATIVE_URL } from './config';
+import logoWhite from './assets/36sustainability-logo-white.svg';
+import './App.css';
+
+function App() {
+  const { backgroundCategory } = useBackground();
+  const [currentResult, setCurrentResult] = useState({
+    qualifier: '',
+    specialization: '',
+    role: ''
+  });
+
+  // Select random background based on current category
+  const currentBackground = useMemo(() => {
+    return getRandomBackgroundForCategory(backgroundCategory);
+  }, [backgroundCategory]);
+
+  const handleResultGenerated = (result) => {
+    setCurrentResult(result);
+  };
+
+  const backgroundStyle = {
+    backgroundImage: `url(${import.meta.env.BASE_URL}backgrounds/${currentBackground.filename})`,
+  };
+
+  return (
+    <div className="app">
+      <div className="app-background" style={backgroundStyle}></div>
+      <div className="app-overlay"></div>
+      <div className="app-content">
+        <div className="app-header">
+          <h1>Neues Jahr, neue Jobbezeichnung</h1>
+          <p className="app-description">
+            Das letzte Jahr war schwierig genug. Fürs neue Jahr suchen wir uns alle
+            neue Jobbezeichnungen.
+          </p>
+        </div>
+
+        <SlotMachine onResultGenerated={handleResultGenerated} />
+        <ResultDisplay result={currentResult} background={currentBackground} />
+
+        <Sources />
+
+        <footer className="initiative">
+          <p>Eine Initiative von</p>
+          <a href={INITIATIVE_URL} target="_blank" rel="noopener noreferrer">
+            <img src={logoWhite} width="1709" height="242" alt={INITIATIVE_NAME} />
+          </a>
+          <p>Idee: Birgit Gahleitner, Umsetzung: Roman Mesicek</p>
+          <p className="legal-links">
+            <a href={`${INITIATIVE_URL}impressum/`} target="_blank" rel="noopener noreferrer">Impressum</a>
+            <a href={`${INITIATIVE_URL}datenschutz/`} target="_blank" rel="noopener noreferrer">Datenschutz</a>
+          </p>
+        </footer>
+
+        <div className="footer-section">
+          <div className="photo-credit">
+            Foto:{' '}
+            <a href={currentBackground?.photographerUrl} target="_blank" rel="noopener noreferrer">
+              {currentBackground?.photographer}
+            </a>
+            {' / '}
+            <a href={currentBackground?.unsplashUrl} target="_blank" rel="noopener noreferrer">
+              Unsplash
+            </a>
+          </div>
+          <BackgroundSwitcher />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App

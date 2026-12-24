@@ -1,0 +1,46 @@
+# Rechercheprompt: Begriffe für den Jobbezeichnungs-Generator
+
+## Auftrag
+Recherchiere und kuratiere die Begriffe für einen Zufallsgenerator, der aus drei Ebenen eine neue Jobbezeichnung im Nachhaltigkeitsbereich bildet: Haltung + Fachgebiet + Rolle, zum Beispiel "Regenerative Circular Economy Alchemist". Der Generator ist eine Neujahrsaktion von 36sustainability. Zielgruppe sind Menschen, die beruflich mit Nachhaltigkeit zu tun haben. Sie sollen lachen, sich wiedererkennen und ihr Ergebnis auf LinkedIn, Bluesky oder Instagram teilen.
+
+Die bisherigen Listen (24 / 28 / 26 Begriffe) sind zu brav und zu lang. Gesucht sind weniger, bessere und lustigere Begriffe.
+
+## Umfang
+- Haltung: 14 bis 16 Begriffe
+- Fachgebiet: 14 bis 18 Begriffe
+- Rolle: 14 bis 16 Begriffe
+Lieber weniger, wenn die Qualität sonst sinkt.
+
+## Woher der Humor kommt
+- Der Witz entsteht durch den Zusammenstoß: ein ernstes, echtes Fachgebiet trifft auf eine unerwartete, aber reale Rolle.
+- Richtwert: Fachgebiete fast alle echt und aktuell, Haltungen gemischt, Rollen mindestens zur Hälfte überraschend.
+- Suche gezielt nach ungewöhnlichen Titeln, die es wirklich gibt oder gab: Stellenanzeigen, Unternehmensseiten, Berufsklassifikationen, historische und handwerkliche Berufe, Medienberichte über kuriose Jobtitel.
+- Der Humor ist freundlich und selbstironisch. Er geht nie auf Kosten von Personen, Berufsgruppen, Herkunft, Geschlecht, Alter oder Behinderung, und er macht das Anliegen Nachhaltigkeit nicht lächerlich.
+- Man soll den Titel mit einem Augenzwinkern ins eigene Profil schreiben wollen.
+
+## Regeln für Begriffe
+- Sprache Englisch, für ein deutschsprachiges Publikum sofort verständlich.
+- Geschlechtsneutral.
+- Haltung und Rolle höchstens 16 Zeichen, Fachgebiet höchstens 26 Zeichen, weil die Begriffe am Handy groß dargestellt werden.
+- Jede Haltung muss mit jedem Fachgebiet und jeder Rolle funktionieren.
+- Keine Dopplungen über Ebenen hinweg, zum Beispiel "Climate" als Haltung und "Climate Action" als Fachgebiet.
+- Keine Marken, Personennamen oder geschützten Titel.
+
+## Quellen
+- Es braucht eine gemeinsame Quellenliste für alle Begriffe, keinen Beleg pro Begriff.
+- 6 bis 12 Quellen, aus denen die Begriffe tatsächlich stammen, zum Beispiel ESCO, O*NET, ILO, OECD, LinkedIn Economic Graph, Fachverbände, Medienberichte über kuriose Jobtitel.
+- Öffne jede Quelle und prüfe, dass Titel, Herausgeber, Jahr und Link stimmen. Prüfe auch die bisherige Liste. Erfinde keine Quelle und keinen Link.
+- Frei erfundene Begriffe sind erlaubt.
+
+## Ablage: genau diese Dateien, UTF-8
+1-haltung.txt, 2-fachgebiet.txt, 3-rolle.txt
+  Ein Begriff pro Zeile. Kommentarzeilen beginnen mit #.
+quellen.txt
+  Eine Zeile pro Quelle: Herausgeber (Jahr): Titel | https-Link
+notizen.md
+  Kurz: was sich geändert hat und warum, dazu 25 per Zufall gezogene Kombinationen, ungeschönt, mit Einschätzung, ob sie lustig sind.
+
+## Prüfung vor der Abgabe
+1. Jeder Link wurde geöffnet und führt zur genannten Quelle.
+2. Zeichenlängen und Dopplungen sind geprüft.
+3. Mindestens 20 der 25 Zufallskombinationen funktionieren. Sonst Begriffe tauschen und neu ziehen.

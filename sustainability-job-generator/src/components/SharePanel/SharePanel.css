@@ -1,0 +1,102 @@
+.share-panel {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 1.25rem;
+  text-align: left;
+}
+
+.share-preview {
+  grid-column: 1;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.share-actions {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-height: 250px;
+  justify-content: center;
+}
+
+.share-actions h3 {
+  font-size: 1.125rem;
+}
+
+.share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 0.5rem;
+}
+
+.share-button:hover:not(:disabled) {
+  background: var(--btn-hover-bg);
+}
+
+.share-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.share-button.secondary {
+  color: var(--text-primary);
+  background: transparent;
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.share-button.secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-hover-bg);
+}
+
+.share-message {
+  min-height: 2.6em;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.touch-hint {
+  display: none;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (pointer: coarse) {
+  .touch-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .share-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .share-preview,
+  .share-actions {
+    grid-column: 1;
+  }
+
+  .share-preview {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .share-actions {
+    min-height: 0;
+  }
+}

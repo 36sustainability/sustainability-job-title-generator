@@ -1,0 +1,99 @@
+import logoUrl from '../assets/36sustainability-logo-white.svg';
+import { SITE_URL, NEW_YEAR, HASHTAG } from '../config';
+
+// 4:5 portrait works on LinkedIn, Bluesky and Instagram
+const WIDTH = 1080;
+const HEIGHT = 1350;
+const MARGIN = 90;
+const DISPLAY = '"Fraunces Variable", Georgia, serif';
+const BODY = '"DM Sans Variable", system-ui, sans-serif';
+
+const loadImage = (src) =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Image could not be loaded: ${src}`));
+    img.src = src;
+  });
+
+const wrapLines = (ctx, text, maxWidth) => {
+  const lines = [];
+  let line = '';
+  text.split(' ').forEach((word) => {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  });
+  return [...lines, line];
+};
+
+// Largest font size at which the title fits the width in at most five lines
+const fitTitle = (ctx, title, maxWidth) => {
+  for (let size = 124; size > 60; size -= 4) {
+    ctx.font = `800 ${size}px ${DISPLAY}`;
+    const lines = wrapLines(ctx, title, maxWidth);
+    const fits = lines.every((l) => ctx.measureText(l).width <= maxWidth);
+    if (fits && lines.length <= 5) return { size, lines };
+  }
+  return { size: 60, lines: wrapLines(ctx, title, maxWidth) };
+};
+
+export const renderShareImage = async (title, background) => {
+  const [photo, logo] = await Promise.all([
+    loadImage(`${import.meta.env.BASE_URL}backgrounds/${background.filename}`),
+    loadImage(logoUrl),
+    document.fonts.load(`800 100px ${DISPLAY}`),
+    document.fonts.load(`600 40px ${BODY}`),
+  ]);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+  const ctx = canvas.getContext('2d');
+
+  // Photo, cropped to fill the canvas
+  const scale = Math.max(WIDTH / photo.naturalWidth, HEIGHT / photo.naturalHeight);
+  const w = photo.naturalWidth * scale;
+  const h = photo.naturalHeight * scale;
+  ctx.drawImage(photo, (WIDTH - w) / 2, (HEIGHT - h) / 2, w, h);
+
+  // Dark layer so that white text and logo stay readable on every photo
+  const shade = ctx.createLinearGradient(0, 0, 0, HEIGHT);
+  shade.addColorStop(0, 'rgba(0, 40, 40, 0.62)');
+  shade.addColorStop(0.5, 'rgba(0, 40, 40, 0.58)');
+  shade.addColorStop(1, 'rgba(0, 30, 30, 0.86)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.textBaseline = 'alphabetic';
+  const maxWidth = WIDTH - 2 * MARGIN;
+
+  ctx.font = `600 40px ${BODY}`;
+  ctx.fillText(`Meine neue Jobbezeichnung für ${NEW_YEAR}:`, MARGIN, 150);
+
+  const { size, lines } = fitTitle(ctx, title, maxWidth);
+  const lineHeight = size * 1.12;
+  const top = 590 - (lines.length * lineHeight) / 2;
+  ctx.font = `800 ${size}px ${DISPLAY}`;
+  lines.forEach((line, i) => ctx.fillText(line, MARGIN, top + size * 0.8 + i * lineHeight));
+
+  // Sender block
+  ctx.font = `500 32px ${BODY}`;
+  ctx.fillText('Eine Initiative von', MARGIN, 1062);
+  const logoWidth = 620;
+  ctx.drawImage(logo, MARGIN, 1090, logoWidth, logoWidth * (logo.naturalHeight / logo.naturalWidth));
+  ctx.font = `600 30px ${BODY}`;
+  ctx.fillText(SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''), MARGIN, 1244);
+  ctx.font = `400 24px ${BODY}`;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+  ctx.fillText(`${HASHTAG}  |  Foto: ${background.photographer} / Unsplash`, MARGIN, 1290);
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image data'))), 'image/png');
+  });
+};
