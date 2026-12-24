@@ -20,8 +20,9 @@ const files = [
 ];
 
 const Sources = () => (
-  <details className="sources-section">
-    <summary>Woher kommen die Begriffe?</summary>
+  <main className="sources-page">
+    <a className="back-link" href={import.meta.env.BASE_URL}>Zurück zum Generator</a>
+    <h1>Woher kommen die Begriffe?</h1>
     <p>
       Inspiriert von diesen Quellen, ein paar Begriffe haben wir erfunden. Die Kombination übernimmt der
       Zufall.
@@ -29,13 +30,13 @@ const Sources = () => (
 
     {levels.map(([name, terms]) => (
       <section key={name}>
-        <h3>{name}</h3>
+        <h2>{name}</h2>
         <p lang="en">{terms.join(', ')}</p>
       </section>
     ))}
 
     <section>
-      <h3>Quellen</h3>
+      <h2>Quellen</h2>
       <ul className="source-list">
         {sources.map(({ title, url }) => (
           <li key={title}>
@@ -46,14 +47,14 @@ const Sources = () => (
     </section>
 
     <section>
-      <h3>Als Textdateien</h3>
+      <h2>Als Textdateien</h2>
       <p className="file-links">
         {files.map(([url, label]) => (
           <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>
         ))}
       </p>
     </section>
-  </details>
+  </main>
 );
 
 export default Sources;

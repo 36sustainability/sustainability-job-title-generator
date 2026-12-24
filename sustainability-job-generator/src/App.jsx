@@ -2,11 +2,11 @@ import { useState, useMemo } from 'react';
 import SlotMachine from './components/SlotMachine/SlotMachine';
 import ResultDisplay from './components/ResultDisplay/ResultDisplay';
 import BackgroundSwitcher from './components/BackgroundSwitcher/BackgroundSwitcher';
-import Sources from './components/Sources/Sources';
 import { useBackground } from './contexts/BackgroundContext';
 import { getRandomBackgroundForCategory } from './data/backgroundImages';
 import { INITIATIVE_NAME, INITIATIVE_URL } from './config';
 import logoWhite from './assets/36sustainability-logo-white.svg';
+import enjoyTheChange from './assets/enjoy-the-change.webp';
 import './App.css';
 
 function App() {
@@ -35,6 +35,7 @@ function App() {
       <div className="app-background" style={backgroundStyle}></div>
       <div className="app-overlay"></div>
       <div className="app-content">
+        <img className="enjoy-flag" src={enjoyTheChange} width="480" height="233" alt="#EnjoyTheChange" />
         <div className="app-header">
           <h1>Neues Jahr, neue Jobbezeichnung</h1>
           <p className="app-description">
@@ -46,8 +47,6 @@ function App() {
         <SlotMachine onResultGenerated={handleResultGenerated} />
         <ResultDisplay result={currentResult} background={currentBackground} />
 
-        <Sources />
-
         <footer className="initiative">
           <p>Eine Initiative von</p>
           <a href={INITIATIVE_URL} target="_blank" rel="noopener noreferrer">
@@ -55,12 +54,14 @@ function App() {
           </a>
           <p>Idee: Birgit Gahleitner, Umsetzung: Roman Mesicek</p>
           <p className="legal-links">
+            <a className="terms-link" href={`${import.meta.env.BASE_URL}begriffe/`}>Woher kommen die Begriffe?</a>
             <a href={`${INITIATIVE_URL}impressum/`} target="_blank" rel="noopener noreferrer">Impressum</a>
             <a href={`${INITIATIVE_URL}datenschutz/`} target="_blank" rel="noopener noreferrer">Datenschutz</a>
           </p>
         </footer>
 
         <div className="footer-section">
+          <BackgroundSwitcher />
           <div className="photo-credit">
             Foto:{' '}
             <a href={currentBackground?.photographerUrl} target="_blank" rel="noopener noreferrer">
@@ -71,7 +72,6 @@ function App() {
               Unsplash
             </a>
           </div>
-          <BackgroundSwitcher />
         </div>
       </div>
     </div>

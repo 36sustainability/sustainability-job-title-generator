@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { RotateCcw, Shuffle, RotateCw } from 'lucide-react';
 import SlotReel from './SlotReel';
 import { qualifiers, specializations, roles, generateJobTitle } from '../../data/jobTitleComponents';
+import { NEW_YEAR } from '../../config';
 import './SlotMachine.css';
 
 const SlotMachine = ({ onResultGenerated }) => {
@@ -66,7 +67,7 @@ const SlotMachine = ({ onResultGenerated }) => {
         transition={{ duration: 0.6 }}
       >
         <div className="machine-header">
-          <p id="slot-instructions">Einmal drücken, neu anfangen.</p>
+          <p id="slot-instructions">Was steht {NEW_YEAR} auf deiner Visitenkarte?</p>
         </div>
 
         <div className="reels-container" role="group" aria-labelledby="slot-instructions">

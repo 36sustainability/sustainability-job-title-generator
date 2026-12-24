@@ -18,7 +18,8 @@ function BackgroundSwitcher() {
   const { backgroundCategory, setBackgroundCategory, categories } = useBackground();
 
   return (
-    <div className="background-switcher" role="radiogroup" aria-label="Hintergrund wählen">
+    <div className="background-switcher" role="radiogroup" aria-labelledby="background-label">
+      <span id="background-label" className="background-label">Hintergrund wählen:</span>
       {categories.map((cat) => {
         const Icon = categoryIcons[cat];
         const isActive = backgroundCategory === cat;
