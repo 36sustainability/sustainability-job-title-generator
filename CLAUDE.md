@@ -23,25 +23,25 @@ npm run preview      # Preview production build
 ## Architecture
 
 ```text
-sustainability-job-generator/src/
-├── App.jsx                      # Root component, manages result state + background-aware images
-├── main.jsx                     # Entry point, wraps App with BackgroundProvider
-├── contexts/
-│   └── BackgroundContext.jsx    # Background category state (eco/social/business), localStorage persistence
-├── styles/
-│   └── global.css               # Global CSS variables (unified color scheme)
-├── data/
-│   ├── jobTitleComponents.js    # Parses src/begriffe/*.txt, generateJobTitle()
-│   └── backgroundImages.js      # 15 images with category property + helper functions
-└── components/
-    ├── SlotMachine/
-    │   ├── SlotMachine.jsx      # Orchestrates 3 reels, handles spin state
-    │   └── SlotReel.jsx         # Individual animated reel (Framer Motion)
-    ├── ResultDisplay/
-    │   └── ResultDisplay.jsx    # Shows generated title, copy/share buttons
-    └── BackgroundSwitcher/
-        ├── BackgroundSwitcher.jsx  # Leaf/Heart/Briefcase icon buttons
-        └── BackgroundSwitcher.css  # Switcher styling
+sustainability-job-generator/
+├── index.html, begriffe/index.html, fotos/index.html   # Three pages, built by vite.config.js
+├── public/backgrounds/          # 15 photos (WebP), thumbs/ holds 320x320 versions
+└── src/
+    ├── main.jsx, begriffe.jsx, fotos.jsx   # Entry points of the three pages
+    ├── App.jsx                  # Result state, background photo, footer
+    ├── config.js                # Year, sender, hashtag, shared address
+    ├── begriffe/                # Terms and sources as text files
+    ├── contexts/BackgroundContext.jsx      # Category (eco/social/business), localStorage
+    ├── data/                    # jobTitleComponents.js (parses the terms), backgroundImages.js
+    ├── utils/                   # shareImage.js (canvas), shareText.js (post texts)
+    ├── styles/global.css        # CSS variables
+    └── components/
+        ├── SlotMachine/         # SlotMachine (3 reels, spin state), SlotReel
+        ├── ResultDisplay/       # Generated title
+        ├── SharePanel/          # Image preview and share buttons
+        ├── BackgroundSwitcher/  # Leaf/Heart/Briefcase buttons
+        ├── Sources/             # Page /begriffe/
+        └── Photos/              # Page /fotos/
 ```
 
 **Data flow:** App holds result state → SlotMachine generates random title via `generateJobTitle()` → waits for all 3 SlotReels to complete (staggered timing) → calls `onResultGenerated` → ResultDisplay shows the title.
@@ -83,7 +83,12 @@ Typography: Fraunces (display headings) + DM Sans (body)
 
 ## Deployment
 
-Netlify, configured in `netlify.toml`, served from the domain root.
+Netlify, configured in `netlify.toml`, served from the domain root. **Every push to `master` goes live at once.**
+
+- Live: https://jobtitel.36s.app
+- Short address in image and posts: https://36sustainability.org/jobtitel, a 302 redirect in `static/.htaccess` of the 36sustainability website repo. It has to move along when that website is replaced.
+- The repo is public: no internal names, mail addresses or notes in files or commits.
+- `node_modules` belongs to one machine. On another operating system, build in a separate copy or run `npm install` there.
 
 ## Initiative and sharing
 
@@ -97,6 +102,25 @@ Netlify, configured in `netlify.toml`, served from the domain root.
 
 - The three levels are plain text files in `src/begriffe/` (`1-haltung.txt`, `2-fachgebiet.txt`, `3-rolle.txt`), one term per line. `quellen.txt` holds one shared source list (`title | link`), no evidence per term.
 - The separate page `/begriffe/` shows terms, sources and a note on AI use (`begriffe/index.html`, `src/begriffe.jsx`, `components/Sources`). Terms are researched by the research agent.
+
+## Decisions (December 2026)
+
+- Heading always breaks as "Neues Jahr, / neuer Job". Brand flag top right on the page, bottom right in the image, no 36sustainability logo in the image.
+- The photo stays random. No photo picker, no personal links or preview pages per title.
+- One shared source list, no source per term.
+- The AI note only discloses the use, in neutral wording.
+- Phones get one "Teilen" button with a short explanation, no buttons per app. The person picks the app in the system share menu.
+- JPEG quality 92 for sharing and download (about 240 KB instead of 1.9 MB as PNG). PNG only for the clipboard on computers.
+
+## Status (25 December 2026)
+
+Finished and live. Tested in a browser from 320 to 1280 px, sharing only in a phone simulation.
+
+Open:
+
+- Test sharing on a real iPhone and Android phone (LinkedIn, Instagram, Bluesky, pasting the text) before promoting it.
+- Open the OECD source and the photographer links on `/fotos/` once by hand. Both sites block automated checks.
+- For the next year: change `NEW_YEAR` in `src/config.js`, check the post texts, `public/og-image.jpg` and the terms.
 
 ## Mobile first
 
