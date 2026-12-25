@@ -3,7 +3,6 @@ import haltungUrl from '../../begriffe/1-haltung.txt?url&no-inline';
 import fachgebietUrl from '../../begriffe/2-fachgebiet.txt?url&no-inline';
 import rolleUrl from '../../begriffe/3-rolle.txt?url&no-inline';
 import quellenUrl from '../../begriffe/quellen.txt?url&no-inline';
-import promptUrl from '../../begriffe/rechercheprompt.txt?url&no-inline';
 import './Sources.css';
 
 const levels = [
@@ -16,7 +15,6 @@ const files = [
   [fachgebietUrl, 'Fachgebiet'],
   [rolleUrl, 'Rolle'],
   [quellenUrl, 'Quellen'],
-  [promptUrl, 'Rechercheprompt'],
 ];
 
 const Sources = () => (
@@ -44,6 +42,15 @@ const Sources = () => (
           </li>
         ))}
       </ul>
+    </section>
+
+    <section>
+      <h2>KI-Nutzung</h2>
+      <p>
+        KI hat uns beim Programmieren der Webseite (Vibe Coding), bei der Recherche der Quellen, mit
+        Vorschlägen für Begriffe und Texte und beim Überprüfen der Begriffskombinationen unterstützt. Die
+        Idee und die Auswahl der Begriffe stammen von Menschen.
+      </p>
     </section>
 
     <section>

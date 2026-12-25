@@ -63,4 +63,4 @@ Netlify, configured in `netlify.toml`. The site address for link previews comes 
 
 ## Begriffe und Quellen
 
-Die drei Ebenen liegen als Textdateien in `sustainability-job-generator/src/begriffe/`, gemeinsam mit `quellen.txt` und dem `rechercheprompt.txt`. Sie stehen auf der eigenen Seite `/begriffe/`.
+Die drei Ebenen liegen als Textdateien in `sustainability-job-generator/src/begriffe/`, gemeinsam mit `quellen.txt`. Sie stehen auf der eigenen Seite `/begriffe/`.

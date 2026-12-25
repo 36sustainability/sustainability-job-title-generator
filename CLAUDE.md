@@ -95,8 +95,8 @@ Netlify, configured in `netlify.toml`, served from the domain root.
 
 ## Terms and sources
 
-- The three levels are plain text files in `src/begriffe/` (`1-haltung.txt`, `2-fachgebiet.txt`, `3-rolle.txt`), one term per line. `quellen.txt` holds one shared source list (`title | link`), no evidence per term, `rechercheprompt.txt` the research prompt.
-- The separate page `/begriffe/` shows terms and sources (`begriffe/index.html`, `src/begriffe.jsx`, `components/Sources`). Terms are researched by the research agent.
+- The three levels are plain text files in `src/begriffe/` (`1-haltung.txt`, `2-fachgebiet.txt`, `3-rolle.txt`), one term per line. `quellen.txt` holds one shared source list (`title | link`), no evidence per term.
+- The separate page `/begriffe/` shows terms, sources and a note on AI use (`begriffe/index.html`, `src/begriffe.jsx`, `components/Sources`). Terms are researched by the research agent.
 
 ## Mobile first
 
