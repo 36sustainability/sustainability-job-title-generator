@@ -12,7 +12,7 @@ const Photos = () => (
       const { id, label, Icon } = category;
       return (
         <section key={id}>
-          <h2 className="photo-heading"><Icon size={20} aria-hidden="true" /> {label}</h2>
+          <h2 className="photo-heading"><Icon size={24} aria-hidden="true" /><span className="sr-only">{label}</span></h2>
           <div className="photo-grid">
             {getBackgroundsByCategory(id).map(({ filename, photographer, photographerUrl }) => (
               <a key={filename} href={photographerUrl} target="_blank" rel="noopener noreferrer" title={photographer}>
