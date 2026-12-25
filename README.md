@@ -1,13 +1,13 @@
 # Sustainability Job Title Generator
 
-An interactive React web application that generates creative job titles for sustainability professionals using a slot machine interface. Combines three components to create about **3,300 unique professional combinations** for the green economy.
+An interactive React web application that generates creative job titles for sustainability professionals using a slot machine interface. Combines three components to create about **3,100 unique professional combinations** for the green economy.
 
 Eine Initiative von [36sustainability](https://www.36sustainability.org/). Idee: Birgit Gahleitner, Umsetzung: Roman Mesicek.
 
 ## Features
 
 - 🎰 Interactive slot machine with staggered spinning reels
-- 🌍 About 3,300 combinations
+- 🌍 About 3,100 combinations
 - 🖼️ Three background categories: Eco (nature), Social (community), Business (architecture)
 - 🖼️ 15 curated background images from Unsplash (5 per category)
 - 📱 Fully responsive design
@@ -24,7 +24,7 @@ Example: "Still Optimistic EU Taxonomy Bouncer"
 **Components:**
 
 - 14 Haltungen (Solar Powered, Caffeinated, Still Optimistic...)
-- 17 Fachgebiete (Double Materiality, Green Claims, Heat Pump...)
+- 16 Fachgebiete (Double Materiality, Green Claims, Scope 3...)
 - 14 Rollen (Detective, Bouncer, Sous Chef...)
 
 ## Tech Stack

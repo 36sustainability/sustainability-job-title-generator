@@ -1,6 +1,6 @@
 # Ebene: Fachgebiet (max. 26 Zeichen)
 Double Materiality
-Scope 3 Emissions
+Scope 3
 CSRD Reporting
 Supply Chain
 Due Diligence
@@ -9,10 +9,9 @@ Life Cycle Assessment
 Circular Economy
 Biodiversity
 Green Claims
-Digital Product Passport
+Product Passport
 EU Taxonomy
 Just Transition
 Stakeholder Engagement
 Sustainable Finance
 Climate Risk
-Heat Pump
