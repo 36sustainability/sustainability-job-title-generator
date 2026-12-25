@@ -47,8 +47,8 @@ const Sources = () => (
     <section>
       <h2>KI-Nutzung</h2>
       <p>
-        Mit KI erstellt: Programmierung der Webseite, Recherche der Quellen, Vorschläge für Begriffe und
-        Texte, Überprüfung der Begriffskombinationen.
+        Die Webseite wurde mit KI programmiert. KI wurde auch für die Recherche der Quellen, für Vorschläge
+        zu Begriffen und Texten und für die Prüfung der Begriffskombinationen verwendet.
       </p>
     </section>
 
