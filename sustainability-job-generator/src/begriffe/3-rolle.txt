@@ -2,14 +2,14 @@
 Alchemist
 Astronaut
 Barista
-Beekeeper
-Chimney Sweep
+Bouncer
+Choreographer
 Detective
 DJ
 Firefighter
-Lamplighter
 Shepherd
 Sommelier
-Stunt Performer
+Sous Chef
+Stunt Double
 Whisperer
 Wizard

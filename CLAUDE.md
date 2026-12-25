@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-React web application that generates sustainability job titles via an interactive slot machine interface. Combines three components (Qualifier + Specialization + Role) to create about 3,100 unique titles.
+React web application that generates sustainability job titles via an interactive slot machine interface. Combines three components (Qualifier + Specialization + Role) to create about 3,300 unique titles.
 
 ## Commands
 
