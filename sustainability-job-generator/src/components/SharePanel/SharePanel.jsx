@@ -41,25 +41,18 @@ const SharePanel = ({ title, background }) => {
   // On phones the share sheet leads straight into the apps, including Instagram
   const useShareSheet = canShareFile && window.matchMedia('(pointer: coarse)').matches;
 
-  const shareWithSystem = async (data) => {
+  const shareWithSystem = async () => {
+    const text = buildShareText(title);
+    // Some apps, such as Instagram, take only the image: the text is ready to paste
+    navigator.clipboard?.writeText(text).catch(() => {});
     try {
-      await navigator.share({ files: [image.file], ...data });
+      await navigator.share({ files: [image.file], text });
     } catch (error) {
       if (error.name !== 'AbortError') {
         downloadImage(image.url);
         setMessage('Teilen hat nicht geklappt. Das Bild ist gespeichert, du kannst es selbst hochladen.');
       }
     }
-  };
-
-  // Instagram has no share link for web pages and takes no text along with the image
-  const shareToInstagram = () => {
-    navigator.clipboard
-      ?.writeText(buildShareText(title))
-      .then(() => setMessage('Wähle im Menü Instagram. Der Text ist kopiert, du kannst ihn dort einfügen.'))
-      .catch(() => {});
-    setMessage('Wähle im Menü Instagram.');
-    shareWithSystem();
   };
 
   // LinkedIn and Bluesky accept text by link, but no image: it travels via the clipboard
@@ -95,17 +88,13 @@ const SharePanel = ({ title, background }) => {
         <h3>Jobbezeichnung teilen</h3>
         {useShareSheet ? (
           <>
-            <button
-              type="button"
-              className="share-button"
-              disabled={!ready}
-              onClick={() => shareWithSystem({ text: buildShareText(title) })}
-            >
+            <button type="button" className="share-button" disabled={!ready} onClick={shareWithSystem}>
               <Share2 size={18} aria-hidden="true" /> Teilen
             </button>
-            <button type="button" className="share-button" disabled={!ready} onClick={shareToInstagram}>
-              <Share2 size={18} aria-hidden="true" /> Instagram
-            </button>
+            <p className="touch-hint">
+              Wähle im Menü deine App, zum Beispiel LinkedIn, Instagram oder Bluesky. Fehlt dort der Text,
+              füge ihn einfach ein: Er ist schon kopiert.
+            </p>
           </>
         ) : (
           <>

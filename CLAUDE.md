@@ -90,7 +90,7 @@ Netlify, configured in `netlify.toml`, served from the domain root.
 - UI in German, job titles in English. Sender is 36sustainability; name, year, hashtag and the shared address (`SHARE_URL`) live in `src/config.js`.
 - `src/utils/shareImage.js` draws the share image on a canvas (photo, title, sender, address, brand flag).
 - `src/utils/shareText.js` holds the post texts. Bluesky allows 300 characters.
-- LinkedIn and Bluesky accept no image by link: `SharePanel.jsx` copies it to the clipboard (PNG), phones use the system share sheet (JPEG). The Instagram button on phones opens the same sheet with the image only and copies the text.
+- LinkedIn and Bluesky accept no image by link: `SharePanel.jsx` copies it to the clipboard (PNG), phones use the system share sheet (JPEG). The text is copied as well, because Instagram takes only the image.
 - `public/og-image.jpg` is the link preview.
 
 ## Terms and sources
