@@ -98,7 +98,11 @@ export const renderShareImage = async (title, background) => {
   const flagHeight = flagWidth * (flag.naturalHeight / flag.naturalWidth);
   ctx.drawImage(flag, WIDTH - 60 - flagWidth, 1286 - flagHeight, flagWidth, flagHeight);
 
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image data'))), 'image/png');
-  });
+  const toBlob = (type, quality) =>
+    new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image data'))), type, quality);
+    });
+  // JPEG is about an eighth of the size. The clipboard only takes PNG.
+  const [jpeg, png] = await Promise.all([toBlob('image/jpeg', 0.92), toBlob('image/png')]);
+  return { jpeg, png };
 };

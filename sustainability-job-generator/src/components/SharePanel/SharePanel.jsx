@@ -4,7 +4,7 @@ import { renderShareImage } from '../../utils/shareImage';
 import { buildShareText, linkedInUrl, blueskyUrl } from '../../utils/shareText';
 import './SharePanel.css';
 
-const FILE_NAME = 'meine-neue-jobbezeichnung.png';
+const FILE_NAME = 'meine-neue-jobbezeichnung.jpg';
 
 const downloadImage = (url) => {
   const link = document.createElement('a');
@@ -14,7 +14,7 @@ const downloadImage = (url) => {
 };
 
 const SharePanel = ({ title, background }) => {
-  const [image, setImage] = useState(null); // { file, url, title, background }
+  const [image, setImage] = useState(null); // { file, png, url, title, background }
   const [message, setMessage] = useState('');
 
   // Render ahead of the click: browsers only allow sharing right after a user action
@@ -22,10 +22,10 @@ const SharePanel = ({ title, background }) => {
     let active = true;
     let url;
     renderShareImage(title, background)
-      .then((blob) => {
+      .then(({ jpeg, png }) => {
         if (!active) return;
-        url = URL.createObjectURL(blob);
-        setImage({ file: new File([blob], FILE_NAME, { type: 'image/png' }), url, title, background });
+        url = URL.createObjectURL(jpeg);
+        setImage({ file: new File([jpeg], FILE_NAME, { type: 'image/jpeg' }), png, url, title, background });
         setMessage('');
       })
       .catch(() => active && setMessage('Das Bild konnte nicht erstellt werden. Bitte zieh noch einmal.'));
@@ -41,9 +41,9 @@ const SharePanel = ({ title, background }) => {
   // On phones the share sheet leads straight into the apps, including Instagram
   const useShareSheet = canShareFile && window.matchMedia('(pointer: coarse)').matches;
 
-  const shareWithSystem = async () => {
+  const shareWithSystem = async (data) => {
     try {
-      await navigator.share({ files: [image.file], text: buildShareText(title) });
+      await navigator.share({ files: [image.file], ...data });
     } catch (error) {
       if (error.name !== 'AbortError') {
         downloadImage(image.url);
@@ -52,10 +52,20 @@ const SharePanel = ({ title, background }) => {
     }
   };
 
+  // Instagram has no share link for web pages and takes no text along with the image
+  const shareToInstagram = () => {
+    navigator.clipboard
+      ?.writeText(buildShareText(title))
+      .then(() => setMessage('Wähle im Menü Instagram. Der Text ist kopiert, du kannst ihn dort einfügen.'))
+      .catch(() => {});
+    setMessage('Wähle im Menü Instagram.');
+    shareWithSystem();
+  };
+
   // LinkedIn and Bluesky accept text by link, but no image: it travels via the clipboard
   const shareTo = async (network, composeUrl) => {
     try {
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': image.file })]);
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': image.png })]);
       setMessage(`Das Bild ist kopiert. Füge es im Beitrag auf ${network} mit Strg+V oder Cmd+V ein.`);
     } catch {
       downloadImage(image.url);
@@ -84,9 +94,19 @@ const SharePanel = ({ title, background }) => {
       <div className="share-actions">
         <h3>Jobbezeichnung teilen</h3>
         {useShareSheet ? (
-          <button type="button" className="share-button" disabled={!ready} onClick={shareWithSystem}>
-            <Share2 size={18} aria-hidden="true" /> Teilen
-          </button>
+          <>
+            <button
+              type="button"
+              className="share-button"
+              disabled={!ready}
+              onClick={() => shareWithSystem({ text: buildShareText(title) })}
+            >
+              <Share2 size={18} aria-hidden="true" /> Teilen
+            </button>
+            <button type="button" className="share-button" disabled={!ready} onClick={shareToInstagram}>
+              <Share2 size={18} aria-hidden="true" /> Instagram
+            </button>
+          </>
         ) : (
           <>
             <button
