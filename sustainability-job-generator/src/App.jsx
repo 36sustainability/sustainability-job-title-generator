@@ -1,33 +1,44 @@
-import { useState, useMemo } from 'react';
+import { useRef, useState } from 'react';
 import SlotMachine from './components/SlotMachine/SlotMachine';
 import ResultDisplay from './components/ResultDisplay/ResultDisplay';
 import BackgroundSwitcher from './components/BackgroundSwitcher/BackgroundSwitcher';
 import { useBackground } from './contexts/BackgroundContext';
-import { getRandomBackgroundForCategory } from './data/backgroundImages';
+import { nextBackground } from './data/backgroundImages';
 import { INITIATIVE_NAME, INITIATIVE_URL } from './config';
 import logoWhite from './assets/36sustainability-logo-white.svg';
 import enjoyTheChange from './assets/enjoy-the-change.webp';
 import './App.css';
 
+const backgroundUrl = ({ filename }) => `${import.meta.env.BASE_URL}backgrounds/${filename}`;
+
 function App() {
-  const { backgroundCategory } = useBackground();
+  const { backgroundCategory, setBackgroundCategory } = useBackground();
   const [currentResult, setCurrentResult] = useState({
     qualifier: '',
     specialization: '',
     role: ''
   });
 
-  // Select random background based on current category
-  const currentBackground = useMemo(() => {
-    return getRandomBackgroundForCategory(backgroundCategory);
-  }, [backgroundCategory]);
+  const [currentBackground, setCurrentBackground] = useState(() => nextBackground(backgroundCategory));
+  const requestedBackground = useRef(null);
+
+  // Swap only once the photo is loaded, otherwise the page flashes dark between two photos
+  const selectBackground = async (category) => {
+    const next = nextBackground(category);
+    requestedBackground.current = next;
+    setBackgroundCategory(category);
+    const photo = new Image();
+    photo.src = backgroundUrl(next);
+    await photo.decode().catch(() => {});
+    if (requestedBackground.current === next) setCurrentBackground(next);
+  };
 
   const handleResultGenerated = (result) => {
     setCurrentResult(result);
   };
 
   const backgroundStyle = {
-    backgroundImage: `url(${import.meta.env.BASE_URL}backgrounds/${currentBackground.filename})`,
+    backgroundImage: `url(${backgroundUrl(currentBackground)})`,
   };
 
   return (
@@ -55,13 +66,14 @@ function App() {
           <p>Idee: Birgit Gahleitner, Umsetzung: Roman Mesicek</p>
           <p className="legal-links">
             <a className="terms-link" href={`${import.meta.env.BASE_URL}begriffe/`}>Woher kommen die Begriffe?</a>
+            <a className="terms-link" href={`${import.meta.env.BASE_URL}fotos/`}>Woher kommen die Fotos?</a>
             <a href={`${INITIATIVE_URL}impressum/`} target="_blank" rel="noopener noreferrer">Impressum</a>
             <a href={`${INITIATIVE_URL}datenschutz/`} target="_blank" rel="noopener noreferrer">Datenschutz</a>
           </p>
         </footer>
 
         <div className="footer-section">
-          <BackgroundSwitcher />
+          <BackgroundSwitcher onSelect={selectBackground} />
           <div className="photo-credit">
             Foto:{' '}
             <a href={currentBackground?.photographerUrl} target="_blank" rel="noopener noreferrer">

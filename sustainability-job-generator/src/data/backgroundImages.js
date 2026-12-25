@@ -1,3 +1,5 @@
+import { Leaf, Heart, Briefcase } from 'lucide-react';
+
 // Background images from Unsplash organized by category
 // All images are free to use under the Unsplash License
 // Credit is given to photographers as required
@@ -166,26 +168,30 @@ export const backgroundImages = [
   },
 ];
 
-// Get backgrounds filtered by category
-export const getBackgroundsByCategory = (category) => {
-  return backgroundImages.filter(bg => bg.category === category);
+export const backgroundCategories = [
+  { id: 'eco', label: 'Natur', Icon: Leaf },
+  { id: 'social', label: 'Menschen', Icon: Heart },
+  { id: 'business', label: 'Architektur', Icon: Briefcase },
+];
+
+export const getBackgroundsByCategory = (category) => backgroundImages.filter((bg) => bg.category === category);
+
+const shuffle = (list) => {
+  const result = [...list];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 };
 
-// Get a random background for a specific category
-export const getRandomBackgroundForCategory = (category) => {
-  const filtered = getBackgroundsByCategory(category);
-  if (filtered.length === 0) return null;
-  const index = Math.floor(Math.random() * filtered.length);
-  return filtered[index];
-};
+const queues = Object.fromEntries(
+  backgroundCategories.map(({ id }) => [id, shuffle(getBackgroundsByCategory(id))])
+);
 
-// Get a random background (any category)
-export const getRandomBackground = () => {
-  const index = Math.floor(Math.random() * backgroundImages.length);
-  return backgroundImages[index];
-};
-
-// Get background by ID
-export const getBackgroundById = (id) => {
-  return backgroundImages.find(bg => bg.id === id);
+// Random order per visit, every photo comes up once before one repeats
+export const nextBackground = (category) => {
+  const next = queues[category].shift();
+  queues[category].push(next);
+  return next;
 };

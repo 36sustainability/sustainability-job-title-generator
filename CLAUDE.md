@@ -46,7 +46,7 @@ sustainability-job-generator/src/
 
 **Data flow:** App holds result state → SlotMachine generates random title via `generateJobTitle()` → waits for all 3 SlotReels to complete (staggered timing) → calls `onResultGenerated` → ResultDisplay shows the title.
 
-**Background system:** BackgroundContext manages background category state (eco/social/business), sets `data-background` attribute on document root, persists to localStorage. Random category selected on first visit. backgroundImages.js maps images to categories via `getRandomBackgroundForCategory()`.
+**Background system:** BackgroundContext manages background category state (eco/social/business), sets `data-background` attribute on document root, persists to localStorage. Random category selected on first visit. `nextBackground()` in backgroundImages.js picks the photo, App swaps it once it is loaded.
 
 **Key timing mechanism:** SlotMachine tracks `completedReels` count. Each SlotReel has different `spinDuration` (1200/1500/1800ms) and `delay` (0/150/300ms). Result only propagates to parent when all 3 reels finish. Total animation time ~2.1s.
 
@@ -177,7 +177,8 @@ To apply for production rate limits, ensure:
 - 15 background images stored locally in `public/backgrounds/` (5 per category, WebP format, optimized <800KB each)
 - Image metadata in `src/data/backgroundImages.js` with category property
 - Attribution displayed in footer with photographer name + Unsplash links
-- Random image selection per category via `getRandomBackgroundForCategory(category)`
+- `nextBackground(category)`: random order per visit, every click on a category icon (also the active one) shows the next photo
+- Page `/fotos/` (`fotos/index.html`, `src/fotos.jsx`, `components/Photos`): thumbnails linked to the photographer's page. A new photo also needs a 320x320 WebP with the same file name in `public/backgrounds/thumbs/`
 - Background switcher in footer (Leaf/Heart/Briefcase icons)
 
 ### API Endpoints (for future use)

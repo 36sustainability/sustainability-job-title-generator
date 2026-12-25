@@ -14,7 +14,7 @@ const downloadImage = (url) => {
 };
 
 const SharePanel = ({ title, background }) => {
-  const [image, setImage] = useState(null); // { file, url }
+  const [image, setImage] = useState(null); // { file, url, title, background }
   const [message, setMessage] = useState('');
 
   // Render ahead of the click: browsers only allow sharing right after a user action
@@ -25,17 +25,18 @@ const SharePanel = ({ title, background }) => {
       .then((blob) => {
         if (!active) return;
         url = URL.createObjectURL(blob);
-        setImage({ file: new File([blob], FILE_NAME, { type: 'image/png' }), url });
+        setImage({ file: new File([blob], FILE_NAME, { type: 'image/png' }), url, title, background });
         setMessage('');
       })
       .catch(() => active && setMessage('Das Bild konnte nicht erstellt werden. Bitte zieh noch einmal.'));
     return () => {
       active = false;
-      setImage(null);
       if (url) URL.revokeObjectURL(url);
     };
   }, [title, background]);
 
+  // The previous image stays visible until the new one is drawn, so the page does not jump
+  const ready = image?.title === title && image?.background === background;
   const canShareFile = Boolean(image && navigator.canShare?.({ files: [image.file] }));
   // On phones the share sheet leads straight into the apps, including Instagram
   const useShareSheet = canShareFile && window.matchMedia('(pointer: coarse)').matches;
@@ -83,7 +84,7 @@ const SharePanel = ({ title, background }) => {
       <div className="share-actions">
         <h3>Jobbezeichnung teilen</h3>
         {useShareSheet ? (
-          <button type="button" className="share-button" onClick={shareWithSystem}>
+          <button type="button" className="share-button" disabled={!ready} onClick={shareWithSystem}>
             <Share2 size={18} aria-hidden="true" /> Teilen
           </button>
         ) : (
@@ -91,7 +92,7 @@ const SharePanel = ({ title, background }) => {
             <button
               type="button"
               className="share-button"
-              disabled={!image}
+              disabled={!ready}
               onClick={() => shareTo('LinkedIn', linkedInUrl(title))}
             >
               <Share2 size={18} aria-hidden="true" /> LinkedIn
@@ -99,14 +100,14 @@ const SharePanel = ({ title, background }) => {
             <button
               type="button"
               className="share-button"
-              disabled={!image}
+              disabled={!ready}
               onClick={() => shareTo('Bluesky', blueskyUrl(title))}
             >
               <Share2 size={18} aria-hidden="true" /> Bluesky
             </button>
           </>
         )}
-        <button type="button" className="share-button secondary" disabled={!image} onClick={saveImage}>
+        <button type="button" className="share-button secondary" disabled={!ready} onClick={saveImage}>
           <Download size={18} aria-hidden="true" /> Bild speichern
         </button>
         {/* In-app browsers often block downloads, a long press on the image always works */}

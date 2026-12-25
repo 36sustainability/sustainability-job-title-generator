@@ -1,38 +1,25 @@
-import { Leaf, Heart, Briefcase } from 'lucide-react';
 import { useBackground } from '../../contexts/BackgroundContext';
+import { backgroundCategories } from '../../data/backgroundImages';
 import './BackgroundSwitcher.css';
 
-const categoryIcons = {
-  eco: Leaf,
-  social: Heart,
-  business: Briefcase,
-};
-
-const categoryLabels = {
-  eco: 'Natur',
-  social: 'Menschen',
-  business: 'Architektur',
-};
-
-function BackgroundSwitcher() {
-  const { backgroundCategory, setBackgroundCategory, categories } = useBackground();
+// Every click asks for another photo, also on the active category
+function BackgroundSwitcher({ onSelect }) {
+  const { backgroundCategory } = useBackground();
 
   return (
-    <div className="background-switcher" role="radiogroup" aria-labelledby="background-label">
+    <div className="background-switcher" role="group" aria-labelledby="background-label">
       <span id="background-label" className="background-label">Hintergrund wählen:</span>
-      {categories.map((cat) => {
-        const Icon = categoryIcons[cat];
-        const isActive = backgroundCategory === cat;
-
+      {backgroundCategories.map((category) => {
+        const { id, label, Icon } = category;
         return (
           <button
-            key={cat}
-            className={`background-btn ${isActive ? 'active' : ''}`}
-            onClick={() => setBackgroundCategory(cat)}
-            role="radio"
-            aria-checked={isActive}
-            aria-label={`Hintergrund: ${categoryLabels[cat]}`}
-            title={categoryLabels[cat]}
+            key={id}
+            type="button"
+            className={`background-btn ${backgroundCategory === id ? 'active' : ''}`}
+            onClick={() => onSelect(id)}
+            aria-pressed={backgroundCategory === id}
+            aria-label={`Hintergrund: ${label}, neues Foto`}
+            title={label}
           >
             <Icon size={18} strokeWidth={2} />
           </button>

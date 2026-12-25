@@ -7,7 +7,7 @@ const siteUrl = (globalThis.process.env.URL || 'http://localhost:4173').replace(
 // https://vite.dev/config/
 export default defineConfig({
   build: {
-    rollupOptions: { input: ['index.html', 'begriffe/index.html'] },
+    rollupOptions: { input: ['index.html', 'begriffe/index.html', 'fotos/index.html'] },
   },
   plugins: [
     react(),
