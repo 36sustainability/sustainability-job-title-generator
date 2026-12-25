@@ -47,9 +47,8 @@ const Sources = () => (
     <section>
       <h2>KI-Nutzung</h2>
       <p>
-        KI hat uns beim Programmieren der Webseite (Vibe Coding), bei der Recherche der Quellen, mit
-        Vorschlägen für Begriffe und Texte und beim Überprüfen der Begriffskombinationen unterstützt. Die
-        Idee und die Auswahl der Begriffe stammen von Menschen.
+        Mit KI erstellt: Programmierung der Webseite, Recherche der Quellen, Vorschläge für Begriffe und
+        Texte, Überprüfung der Begriffskombinationen.
       </p>
     </section>
 
